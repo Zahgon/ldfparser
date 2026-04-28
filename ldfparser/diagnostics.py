@@ -45,7 +45,7 @@ def rsid(sid: int) -> int:
     :returns: Response Service Identifier (RSID)
     :rtype: int
     """
-    return sid + 0x40
+    pass
 
 LIN_PCI_SINGLE_FRAME = 0b0000
 LIN_PCI_FIRST_FRAME = 0b0001
@@ -69,7 +69,7 @@ def pci_byte(pci_type: int, length: int) -> int:
     :returns: Calculated PCI byte
     :rtype: int
     """
-    return (length & 0x0F) | (pci_type << 4)
+    pass
 
 class LinDiagnosticFrame(LinUnconditionalFrame):
     """Base class for diagnostic communication"""
@@ -111,7 +111,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_raw([nad, pci, sid, d1, d2, d3, d4, d5])
+        pass
 
     def encode_assign_nad(self, initial_nad: int, supplier_id: int, function_id: int,
                           new_nad: int) -> bytearray:
@@ -132,11 +132,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_request(initial_nad, pci_byte(LIN_PCI_SINGLE_FRAME, 6),
-                                   LIN_SID_ASSIGN_NAD,
-                                   supplier_id & 0xFF, (supplier_id >> 8) & 0xFF,
-                                   function_id & 0xFF, (function_id >> 8) & 0xFF,
-                                   new_nad)
+        pass
 
     def encode_conditional_change_nad(self, nad: int, identifier: int, byte: int,
                                       mask: int, invert: int, new_nad: int) -> bytearray:
@@ -161,10 +157,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_request(nad, pci_byte(LIN_PCI_SINGLE_FRAME, 6),
-                                   LIN_SID_CONDITIONAL_CHANGE_NAD,
-                                   identifier, byte, mask, invert,
-                                   new_nad)
+        pass
 
     def encode_data_dump(self, nad: int, data: Iterable[int]) -> bytearray:
         """
@@ -180,8 +173,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_request(nad, pci_byte(LIN_PCI_SINGLE_FRAME, 6), LIN_SID_DATA_DUMP,
-                                   data[0], data[1], data[2], data[3], data[4])
+        pass
 
     def encode_save_configuration(self, nad: int) -> bytearray:
         """
@@ -195,9 +187,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_request(nad, pci_byte(LIN_PCI_SINGLE_FRAME, 1),
-                                   LIN_SID_SAVE_CONFIGURATION,
-                                   0xFF, 0xFF, 0xFF, 0xFF, 0xFF)
+        pass
 
     def encode_assign_frame_id_range(self, nad: int, start_index: int,
                                      pids: Iterable[int]) -> bytearray:
@@ -218,10 +208,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_request(nad, pci_byte(LIN_PCI_SINGLE_FRAME, 6),
-                                   LIN_SID_ASSIGN_FRAME_ID_RANGE,
-                                   start_index,
-                                   pids[0], pids[1], pids[2], pids[3])
+        pass
 
     def encode_read_by_id(self, nad: int, identifier: int, supplier_id: int,
                           function_id: int) -> bytearray:
@@ -245,10 +232,7 @@ class LinDiagnosticRequest(LinDiagnosticFrame):
         :returns: Encoded frame
         :rtype: bytearray
         """
-        return self.encode_request(nad, pci_byte(LIN_PCI_SINGLE_FRAME, 6), LIN_SID_READ_BY_ID,
-                                   identifier,
-                                   supplier_id & 0xFF, (supplier_id >> 8) & 0xFF,
-                                   function_id & 0xFF, (function_id >> 8) & 0xFF)
+        pass
 
 class LinDiagnosticResponse(LinDiagnosticFrame):
     """LinDiagnosticResponse is used to decode standard diagnostic responses"""
@@ -273,5 +257,4 @@ class LinDiagnosticResponse(LinDiagnosticFrame):
         :returns: Dictionary of field keys and values
         :rtype: Dict[str, int]
         """
-        message = self.decode_raw(data)
-        return {self._signal_remapper[signal_name]: message[signal_name] for signal_name in message}
+        pass

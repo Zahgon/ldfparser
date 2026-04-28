@@ -33,14 +33,7 @@ class LinProductId:
         """
         Creates a new LinProductId object and validates it's fields
         """
-        if supplier_id < 0 or supplier_id > 0x7FFF:
-            raise ValueError(f"{supplier_id} is invalid, must be 0-32767")
-        if function_id < 0 or function_id > 0xFFFF:
-            raise ValueError(f"{function_id} is invalid, must be 0-65535 (16bit)")
-        if variant < 0 or variant > 0xFF:
-            raise ValueError(f"{variant} is invalid, must be 0-255 (8bit)")
-
-        return LinProductId(supplier_id, function_id, variant)
+        pass
 
     def __str__(self) -> str:
         return f"LinProductId(supplier=0x{self.supplier_id:04x},"\

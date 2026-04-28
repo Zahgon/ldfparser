@@ -26,9 +26,7 @@ class LinVersion:
         :returns: LIN version
         :rtype: LinVersion
         """
-        (major, minor) = version.split('.')
-
-        return LinVersion(major=int(major), minor=int(minor))
+        pass
 
     def __str__(self) -> str:
         return f"{self.major}.{self.minor}"
@@ -88,9 +86,7 @@ class Iso17987Version:
 
     @staticmethod
     def from_string(version: str) -> 'Iso17987Version':
-        (standard, revision) = version.split(':')
-
-        return Iso17987Version(int(revision))
+        pass
 
     def __str__(self) -> str:
         return f"ISO17987:{self.revision}"
@@ -144,16 +140,7 @@ class J2602Version:
 
         Support for J2602_1_2.0 is not implemented at this time.
         """
-        if "J2602" not in version:
-            raise ValueError(f'{version} is not an SAE J2602 version.')
-
-        version = version.replace("J2602_", '')
-        (part, versions) = version.split('_')
-        major, minor = [int(value) for value in versions.split('.')]
-        if major == 1:
-            return J2602Version(major=major, minor=minor, part=int(part))
-
-        raise ValueError(f'{version} is not supported yet.')
+        pass
 
     def __str__(self) -> str:
         return f"J2602_{self.part}_{self.major}.{self.minor}"
@@ -161,11 +148,11 @@ class J2602Version:
     def __eq__(self, o: object) -> bool:
         """
         According to J2602-3_202110, section 7.1.3:
-        “J2602_1_1.0” -> J2602:2012 and earlier -> based on LIN 2.0
-        “J2602_1_2.0” -> J2602:2021 -> based on ISO 17987:2016
+        â€œJ2602_1_1.0â€� -> J2602:2012 and earlier -> based on LIN 2.0
+        â€œJ2602_1_2.0â€� -> J2602:2021 -> based on ISO 17987:2016
 
         Therefore,
-        “J2602_1_1.0” is considered equal to LinVersion(2, 0)
+        â€œJ2602_1_1.0â€� is considered equal to LinVersion(2, 0)
 
         """
         if isinstance(o, J2602Version):
@@ -218,10 +205,4 @@ class J2602Version:
         return not self.__eq__(o)
 
 def parse_lin_version(version: str) -> Union[LinVersion, Iso17987Version, J2602Version]:
-    for version_class in [LinVersion, Iso17987Version, J2602Version]:
-        try:
-            return version_class.from_string(version)
-        except (ValueError, IndexError):
-            pass
-
-    raise ValueError(f'{version} is not a valid LIN version.')
+    pass

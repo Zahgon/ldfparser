@@ -47,28 +47,10 @@ class PhysicalValue(ValueConverter):
         self.unit = unit
 
     def encode(self, value: Union[str, int, float], signal: 'LinSignal') -> int:
-        if isinstance(value, str) and self.unit is not None and value.endswith(self.unit):
-            num = float(value[:-len(self.unit)])
-        else:
-            num = float(value)
-
-        raw = self.offset
-        if self.scale != 0:
-            raw = round((num - self.offset) / self.scale)
-
-        if raw < self.phy_min or raw > self.phy_max:
-            raise ValueError(f"value: {raw} out of range ({self.phy_min}, {self.phy_max})")
-
-        return raw
+        pass
 
     def decode(self, value: int, signal: 'LinSignal', keep_unit: bool = False) -> float:
-        if value < self.phy_min or value > self.phy_max:
-            raise ValueError(f"value: {value} out of range ({self.phy_min}, {self.phy_max})")
-
-        decoded = float(value * self.scale + self.offset)
-        if keep_unit:
-            return f"{decoded:.03f} {self.unit}"
-        return decoded
+        pass
 
 class LogicalValue(ValueConverter):
     """
@@ -88,16 +70,10 @@ class LogicalValue(ValueConverter):
         self.info = info
 
     def encode(self, value: Union[str, int], signal: 'LinSignal') -> int:
-        if self.info is None and value == self.phy_value:
-            return self.phy_value
-        if self.info is not None and value == self.info:
-            return self.phy_value
-        raise ValueError(f"value: {value} not equal to signal info")
+        pass
 
     def decode(self, value: int, signal: 'LinSignal', keep_unit: bool = False) -> Union[str, int]:
-        if value == self.phy_value:
-            return self.info if self.info is not None else self.phy_value
-        raise ValueError(f"value: {value} not equal to {self.phy_value}")
+        pass
 
 class BCDValue(ValueConverter):
     """
@@ -105,21 +81,10 @@ class BCDValue(ValueConverter):
     """
 
     def encode(self, value: int, signal: 'LinSignal') -> List[int]:
-        if value > 10**int(signal.width / 8):
-            raise ValueError(f"cannot convert value {value} to bcd, out of {signal} bounds")
-        bcd = []
-        for i in range(int(signal.width / 8) - 1, -1, -1):
-            bcd.append(value // 10**i % 10)
-        return bcd
+        pass
 
     def decode(self, value: List[int], signal: 'LinSignal', keep_unit: bool = False) -> int:
-        out = 0
-        length = int(signal.width / 8)
-        for i in range(length):
-            if value[i] > 9:
-                raise ValueError('bcd digit larger than 9')
-            out += value[i] * 10**(length - i - 1)
-        return out
+        pass
 
 class ASCIIValue(ValueConverter):
     """
@@ -127,10 +92,10 @@ class ASCIIValue(ValueConverter):
     """
 
     def encode(self, value: str, signal: 'LinSignal') -> List[int]:
-        return list(value.encode())
+        pass
 
     def decode(self, value: List[int], signal: 'LinSignal', keep_unit: bool = False) -> str:
-        return bytes(value).decode()
+        pass
 
 class LinSignalEncodingType():
     """
@@ -164,26 +129,16 @@ class LinSignalEncodingType():
         """
         Encodes the given value into the physical value
         """
-        for encoder in self._converters:
-            try:
-                return encoder.encode(value, signal)
-            except ValueError:
-                pass
-        raise ValueError(f"cannot encode '{value}' as {self.name}")
+        pass
 
     def decode(self, value: int, signal: 'LinSignal', keep_unit: bool = False) -> Union[str, int, float]:
         """
         Decodes the given physical value into the signal value
         """
-        for decoder in self._converters:
-            try:
-                return decoder.decode(value, signal, keep_unit)
-            except ValueError:
-                pass
-        raise ValueError(f"cannot decode {value} as {self.name}")
+        pass
 
     def get_converters(self) -> List[ValueConverter]:
-        return self._converters
+        pass
 
     def get_signals(self) -> List['LinSignal']:
-        return self._signals
+        pass

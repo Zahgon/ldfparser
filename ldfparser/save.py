@@ -24,25 +24,10 @@ def save_ldf(ldf: LDF,
                           template will be used
     :type template_path: PathLike
     """
-    if template_path is None:
-        template_path = os.path.abspath(os.path.join(os.path.dirname(__file__), 'templates', 'ldf.jinja2'))
-
-    with open(template_path, 'r') as file:
-        template = jinja2.Template(file.read())
-        ldf_content = template.render(ldf=ldf)
-
-    with open(output_path, 'w+') as ldf_file:
-        ldf_file.writelines(ldf_content)
+    pass
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('-f', '--ldf', required=True)
-    parser.add_argument('-o', '--output', required=True)
-    parser.add_argument('-t', '--template', required=False)
-    args = parser.parse_args(sys.argv[1:])
-
-    ldf = parse_ldf(args.ldf)
-    save_ldf(ldf, args.output, args.template)
+    pass
 
 if __name__ == '__main__':
     main()

@@ -87,39 +87,14 @@ class LinUnconditionalFrame(LinFrame):
         :returns: Bitstruct packer object
         :rtype: bitstruct.CompiledFormat
         """
-        pattern = "<"
-        frame_bits = frame_size * 8
-        frame_offset = 0
-        prev_signal = None
-        padding_value = "p" if pad_with_zero else "P"
-        for (offset, signal) in signals:
-            if offset < frame_offset:
-                raise ValueError(f"{frame_name}: {signal.name} at bit {offset} is overlapping {prev_signal.name}")
-            if offset != frame_offset:
-                padding = offset - frame_offset
-                pattern += f"{padding_value}{padding}"
-                frame_offset += padding
-            if frame_offset + signal.width > frame_bits:
-                raise ValueError(f"{frame_name}: {signal.name} at bit {offset} spans outside frame!")
-            if signal.is_array():
-                pattern += "u8" * int(signal.width / 8)
-            else:
-                pattern += f"u{signal.width}"
-            frame_offset += signal.width
-            prev_signal = signal
-        if frame_offset < frame_bits:
-            pattern += f"{padding_value}{frame_bits - frame_offset}"
-        return bitstruct.compile(pattern)
+        pass
 
     def _get_signal(self, name: str):
-        return next((signal for _, signal in self.signal_map if signal.name == name), None)
+        pass
 
     @staticmethod
     def _flip_bytearray(data: bytearray) -> bytearray:
-        flipped = bytearray()
-        for i in data:
-            flipped.append(int('{:08b}'.format(i)[::-1], 2))
-        return flipped
+        pass
 
     def encode(self,
                data: Dict[str, Union[str, int, float]],
@@ -143,55 +118,13 @@ class LinUnconditionalFrame(LinFrame):
         :raises: ValueError if there's no encoding type and the supplied value cannot be encoded
                  as is (float and string values)
         """
-        converted = {}
-
-        def default_encoder(_value, _signal):
-            if isinstance(_value, (int, list)):
-                return _value
-
-            raise ValueError(f'No encoding type found for {_signal} ({value})')
-
-        for (signal_name, value) in data.items():
-            signal = self._get_signal(signal_name)
-            encoder = default_encoder
-            if encoding_types is not None and signal_name in encoding_types:
-                encoder = encoding_types[signal_name].encode
-            elif signal.encoding_type is not None:
-                encoder = signal.encoding_type.encode
-
-            if signal.is_array():
-                if not isinstance(value, list):
-                    num_of_bytes = int(signal.width / 8)
-                    value = [b for b in int.to_bytes(encoder(value, signal), num_of_bytes, "big")]
-                converted[signal_name] = value
-            else:
-                converted[signal_name] = encoder(value, signal)
-
-        return self.encode_raw(converted)
+        pass
 
     def _signal_map_to_message(self, signals: Dict[str, int]) -> List[int]:
-        message = []
-        for (_, signal) in self.signal_map:
-            if signal.name in signals.keys():
-                if signal.is_array():
-                    message += signals.get(signal.name)
-                else:
-                    message.append(signals.get(signal.name))
-            else:
-                if signal.is_array():
-                    message += signal.init_value
-                else:
-                    message.append(signal.init_value)
-        return message
+        pass
 
     def _signal_list_to_message(self, signals: List[Union[int, List[int]]]) -> List[int]:
-        message = []
-        for signal in signals:
-            if isinstance(signal, int):
-                message.append(signal)
-            elif isinstance(signal, List[int]):
-                message += signal
-        return message
+        pass
 
     def encode_raw(self, data: Union[Dict[str, int], List[int]]) -> bytearray:
         """
@@ -211,13 +144,7 @@ class LinUnconditionalFrame(LinFrame):
         :returns: LinFrame content
         :rtype: bytearray
         """
-        if isinstance(data, List):
-            message = self._signal_list_to_message(data)
-        elif isinstance(data, Dict):
-            message = self._signal_map_to_message(data)
-        else:
-            raise TypeError(f"Cannot encode {data} as a frame!")
-        return LinUnconditionalFrame._flip_bytearray(self._packer.pack(*message))
+        pass
 
     def decode(self,
                data: bytearray,
@@ -231,27 +158,7 @@ class LinUnconditionalFrame(LinFrame):
             frame_layout = u6p2u8u1u1p6
 
         """
-        def default_decoder(_value, *args):
-            return _value
-
-        parsed = self.decode_raw(data)
-        converted = {}
-        for (signal_name, value) in parsed.items():
-            signal = self._get_signal(signal_name)
-            decoder = default_decoder
-            if encoding_types is not None and signal_name in encoding_types:
-                decoder = encoding_types[signal_name].decode
-            elif signal.encoding_type is not None:
-                decoder = signal.encoding_type.decode
-
-            if signal.is_array():
-                if decoder is not default_decoder:
-                    value = int.from_bytes(value, "big")
-                converted[signal_name] = decoder(value, signal, keep_unit)
-            else:
-                converted[signal_name] = decoder(value, signal, keep_unit)
-
-        return converted
+        pass
 
     def decode_raw(self,
                    data: bytearray) -> Dict[str, int]:
@@ -274,20 +181,7 @@ class LinUnconditionalFrame(LinFrame):
         :returns: mapping of signal names to signal values
         :rtype: Dict[str, int]
         """
-        unpacked = self._packer.unpack(LinUnconditionalFrame._flip_bytearray(data))
-        message = {}
-        signal_index = 0
-        index = 0
-        while index < len(unpacked):
-            if self.signal_map[signal_index][1].is_array():
-                array_size = int(self.signal_map[signal_index][1].width / 8)
-                message[self.signal_map[signal_index][1].name] = list(unpacked[index:index + array_size])
-                index += array_size - 1
-            else:
-                message[self.signal_map[signal_index][1].name] = unpacked[index]
-            signal_index += 1
-            index += 1
-        return message
+        pass
 
     # These methods are kept for compatibility with versions before 0.11.0
 
@@ -297,11 +191,7 @@ class LinUnconditionalFrame(LinFrame):
 
         Deprecated, use 'encode_raw' instead
         """
-        warnings.warn(
-            "raw is deprecated, use 'encode_raw' instead, will be removed in 1.0.0",
-            DeprecationWarning)
-
-        return self.encode_raw(data)
+        pass
 
     def data(self,
              data: Dict[str, Union[str, int, float]],
@@ -311,16 +201,7 @@ class LinUnconditionalFrame(LinFrame):
 
         Deprecated, use 'encode' instead
         """
-        warnings.warn(
-            "data is deprecated, use 'encode' instead, will be removed in 1.0.0",
-            DeprecationWarning)
-
-        converted = {}
-        for (signal_name, value) in data.items():
-            if signal_name not in converters.keys():
-                raise ValueError(f'No encoder found for {signal_name}')
-            converted[signal_name] = converters[signal_name].encode(value, self._get_signal(signal_name))
-        return self.encode_raw(converted)
+        pass
 
     def parse_raw(self, data: bytearray) -> Dict[str, int]:
         """
@@ -328,11 +209,7 @@ class LinUnconditionalFrame(LinFrame):
 
         Deprecated, use 'decode_raw' instead
         """
-        warnings.warn(
-            "parse_raw is deprecated, use 'decode_raw' instead, will be removed in 1.0.0",
-            DeprecationWarning)
-
-        return self.decode_raw(data)
+        pass
 
     def parse(self,
               data: bytearray,
@@ -342,17 +219,7 @@ class LinUnconditionalFrame(LinFrame):
 
         Deprecated, use 'decode' instead
         """
-        warnings.warn(
-            "data is deprecated, use 'encode' instead, will be removed in 1.0.0",
-            DeprecationWarning)
-
-        parsed = self.decode_raw(data)
-        output = {}
-        for (signal_name, value) in parsed.items():
-            if signal_name not in converters.keys():
-                raise ValueError(f'No decoder found for {signal_name}')
-            output[signal_name] = converters[signal_name].decode(value, self._get_signal(signal_name))
-        return output
+        pass
 
 class LinEventTriggeredFrame(LinFrame):
     # pylint: disable=too-few-public-methods

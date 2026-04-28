@@ -46,19 +46,19 @@ class LDF():
 
     def get_protocol_version(self) -> Union[LinVersion, Iso17987Version, J2602Version]:
         """Returns the protocol version of the LIN network"""
-        return self._protocol_version
+        pass
 
     def get_language_version(self) -> Union[LinVersion, Iso17987Version, J2602Version]:
         """Returns the LDF language version"""
-        return self._language_version
+        pass
 
     def get_baudrate(self) -> int:
         """Returns the baudrate of the LIN network"""
-        return self._baudrate
+        pass
 
     def get_channel(self) -> str:
         """Returns the channel name"""
-        return self._channel
+        pass
 
     def get_master(self) -> LinMaster:
         """
@@ -67,7 +67,7 @@ class LDF():
         :returns: LIN master
         :rtype: LinMaster
         """
-        return self._master
+        pass
 
     def get_slave(self, name: str) -> LinSlave:
         """
@@ -79,10 +79,7 @@ class LDF():
         :rtype: LinSlave
         :raises: LookupError if the given slave is not found
         """
-        slave = self._slaves.get(name)
-        if slave is None:
-            raise LookupError(f"No slave named '{name}' found!")
-        return slave
+        pass
 
     def get_slaves(self) -> List[LinSlave]:
         """
@@ -91,39 +88,14 @@ class LDF():
         :returns: List of LIN slaves
         :rtype: List[LinSlave]
         """
-        return self._slaves.values()
+        pass
 
     def get_frame(self, frame_id: Union[int, str]) -> Union[LinUnconditionalFrame, LinEventTriggeredFrame, LinSporadicFrame, LinDiagnosticFrame]:
-        try:
-            return self.get_unconditional_frame(frame_id)
-        except LookupError:
-            pass
-        try:
-            return self.get_event_triggered_frame(frame_id)
-        except LookupError:
-            pass
-        try:
-            return self.get_sporadic_frame(frame_id)
-        except LookupError:
-            pass
-        try:
-            return self.get_diagnostic_frame(frame_id)
-        except LookupError as exc:
-            raise exc
+        pass
 
     @staticmethod
     def _find_frame(frame_id: Union[int, str], collection: Dict[str, LinFrame]) -> LinFrame:
-        if isinstance(frame_id, str):
-            frame = collection.get(frame_id)
-            if frame is None:
-                raise LookupError(f"No frame named '{frame_id}' found!")
-            return frame
-        if isinstance(frame_id, int):
-            frame = next((x for x in collection.values() if x.frame_id == frame_id), None)
-            if frame is None:
-                raise LookupError(f"No frame with id '{frame_id}' (0x{frame_id:02x}) found!")
-            return frame
-        raise TypeError("'frame_id' must be int or str")
+        pass
 
     def get_unconditional_frame(self, frame_id: Union[int, str]) -> LinUnconditionalFrame:
         """
@@ -152,7 +124,7 @@ class LDF():
         :rtype: LinUnconditionalFrame
         :raises: LookupError if the given frame is not found
         """
-        return LDF._find_frame(frame_id, self._unconditional_frames)
+        pass
 
     def get_unconditional_frames(self) -> List[LinUnconditionalFrame]:
         """
@@ -161,7 +133,7 @@ class LDF():
         :returns: List of LIN frames
         :rtype: List[LinUnconditionalFrame]
         """
-        return self._unconditional_frames.values()
+        pass
 
     def get_event_triggered_frame(self, frame_id: Union[int, str]) -> LinEventTriggeredFrame:
         """
@@ -173,7 +145,7 @@ class LDF():
         :rtype: LinEventTriggeredFrame
         :raises: LookupError if the given frame is not found
         """
-        return LDF._find_frame(frame_id, self._event_triggered_frames)
+        pass
 
     def get_event_triggered_frames(self) -> List[LinEventTriggeredFrame]:
         """
@@ -182,7 +154,7 @@ class LDF():
         :returns: List of event triggered LIN frames
         :rtype: List[LinEventTriggeredFrame]
         """
-        return self._event_triggered_frames.values()
+        pass
 
     def get_sporadic_frame(self, frame_id: str) -> LinSporadicFrame:
         """
@@ -194,10 +166,7 @@ class LDF():
         :rtype: LinSporadicFrame
         :raises: LookupError if the given frame is not found
         """
-        frame = self._sporadic_frames.get(frame_id)
-        if frame is None:
-            raise LookupError(f"No frame named '{frame_id}' found!")
-        return frame
+        pass
 
     def get_sporadic_frames(self) -> List[LinSporadicFrame]:
         """
@@ -206,7 +175,7 @@ class LDF():
         :returns: List of sporadic LIN frames
         :rtype: List[LinSporadicFrame]
         """
-        return self._sporadic_frames.values()
+        pass
 
     def get_diagnostic_frame(self, frame_id: Union[int, str]) -> LinDiagnosticFrame:
         """
@@ -218,7 +187,7 @@ class LDF():
         :rtype: LinDiagnosticFrame
         :raises: LookupError if the given frame is not found
         """
-        return LDF._find_frame(frame_id, self._diagnostic_frames)
+        pass
 
     def get_diagnostic_frames(self) -> List[LinDiagnosticFrame]:
         """
@@ -227,7 +196,7 @@ class LDF():
         :returns: List of diagnostic LIN frames
         :rtype: List[LinDiagnosticFrame]
         """
-        return self._diagnostic_frames.values()
+        pass
 
     def get_signal(self, name: str) -> LinSignal:
         """
@@ -239,10 +208,7 @@ class LDF():
         :rtype: LinSignal
         :raises: LookupError if the given signal is not found
         """
-        signal = self._signals.get(name)
-        if signal is None:
-            raise LookupError(f"No signal named '{name}' found!")
-        return signal
+        pass
 
     def get_signals(self) -> List[LinSignal]:
         """
@@ -251,7 +217,7 @@ class LDF():
         :returns: List of LIN signals
         :rtype: List[LinSignal]
         """
-        return self._signals.values()
+        pass
 
     def get_diagnostic_signal(self, name: str) -> LinSignal:
         """
@@ -263,10 +229,7 @@ class LDF():
         :rtype: LinSignal
         :raises: LookupError if the given diagnostic signal is not found
         """
-        signal = self._diagnostic_signals.get(name)
-        if signal is None:
-            raise LookupError(f"No diagnostic signal named '{name}' found!")
-        return signal
+        pass
 
     def get_diagnostic_signals(self) -> List[LinSignal]:
         """
@@ -275,7 +238,7 @@ class LDF():
         :returns: List of Diagnostic signals
         :rtype: List[LinSignal]
         """
-        return self._diagnostic_signals.values()
+        pass
 
     def get_schedule_table(self, name: str) -> ScheduleTable:
         """
@@ -287,10 +250,7 @@ class LDF():
         :rtype: ScheduleTable
         :raises: LookupError if the given schedule table is not found
         """
-        schedule = self._schedule_tables.get(name)
-        if schedule is None:
-            raise LookupError(f"No schedule table named '{name}' found!")
-        return schedule
+        pass
 
     def get_schedule_tables(self) -> List[ScheduleTable]:
         """
@@ -299,7 +259,7 @@ class LDF():
         :returns: List of Schedule tables
         :rtype: List[ScheduleTable]
         """
-        return self._schedule_tables.values()
+        pass
 
     def get_signal_encoding_type(self, name: str) -> LinSignalEncodingType:
         """
@@ -311,10 +271,7 @@ class LDF():
         :rtype: LinSignalEncodingType
         :raises: LookupError if the given signal encoding type is not found
         """
-        encoding_type = self._signal_encoding_types.get(name)
-        if encoding_type is None:
-            raise LookupError(f"No signal encoding type named '{name}' found!")
-        return encoding_type
+        pass
 
     def get_signal_encoding_types(self) -> List[LinSignalEncodingType]:
         """
@@ -323,15 +280,15 @@ class LDF():
         :returns: List of Signal encoding types
         :rtype: List[LinSignalEncodingType]
         """
-        return self._signal_encoding_types.values()
+        pass
 
     @property
     def master_request_frame(self) -> LinDiagnosticRequest:
-        return self._master_request_frame
+        pass
 
     @property
     def slave_response_frame(self) -> LinDiagnosticResponse:
-        return self._slave_response_frame
+        pass
 
     # These properties are maintained in order to keep compatibility
     # with pre-0.10.0 versions
@@ -339,50 +296,50 @@ class LDF():
     @property
     def protocol_version(self) -> float:
         # pylint: disable=missing-function-docstring
-        return float(self.get_protocol_version())
+        pass
 
     @property
     def language_version(self) -> float:
         # pylint: disable=missing-function-docstring
-        return float(self.get_language_version())
+        pass
 
     @property
     def baudrate(self) -> int:
         # pylint: disable=missing-function-docstring
-        return self.get_baudrate()
+        pass
 
     @property
     def channel(self) -> str:
         # pylint: disable=missing-function-docstring
-        return self.get_channel()
+        pass
 
     @property
     def master(self) -> LinMaster:
         # pylint: disable=missing-function-docstring
-        return self.get_master()
+        pass
 
     @property
     def slaves(self) -> List[LinSlave]:
         # pylint: disable=missing-function-docstring
-        return self.get_slaves()
+        pass
 
     @property
     def signals(self) -> List[LinSignal]:
         # pylint: disable=missing-function-docstring
-        return self.get_signals()
+        pass
 
     @property
     def frames(self) -> List[LinUnconditionalFrame]:
         # pylint: disable=missing-function-docstring
-        return self.get_unconditional_frames()
+        pass
 
     @property
     def converters(self) -> Dict[str, LinSignalEncodingType]:
-        return {sig.name: enc for (sig, enc) in self._signal_representations.items()}
+        pass
 
     @property
     def comments(self) -> List[str]:
-        return self._comments
+        pass
 
     # These functions are maintained in order to keep compatibility
     # with pre-0.10.0 versions
@@ -393,7 +350,7 @@ class LDF():
 
         Deprecated, use `get_signal` instead, this method will be removed in 1.0.0
         """
-        return self._signals.get(name)
+        pass
 
     def frame(self, frame_id: Union[int, str]) -> LinUnconditionalFrame:
         """
@@ -401,10 +358,7 @@ class LDF():
 
         Deprecated, use `get_unconditional_frame` instead, this method will be removed in 1.0.0
         """
-        try:
-            return self.get_unconditional_frame(frame_id)
-        except LookupError:
-            return None
+        pass
 
     def slave(self, name: str) -> LinSlave:
         """
@@ -412,4 +366,4 @@ class LDF():
 
         Deprecated, use `get_slave` instead, this method will be removed in 1.0.0
         """
-        return self._slaves.get(name)
+        pass

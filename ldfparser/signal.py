@@ -53,20 +53,11 @@ class LinSignal:
         :returns: `True` if the signal is an array
         :rtype: bool
         """
-        return isinstance(self.init_value, List)
+        pass
 
     @staticmethod
     def create(name: str, width: int, init_value: Union[int, List[int]]):
         """
         Creates a LinSignal object and validates it's fields
         """
-        if isinstance(init_value, List):
-            if width % 8 != 0:
-                raise ValueError(f"array signal {name}:{width} must have a 8 * n width (8, 16, ..)")
-            if width < 8 or width > 64:
-                raise ValueError(f"array signal {name}:{width} must be 8-64bits long")
-            if len(init_value) != width / 8:
-                raise ValueError(f"array signal {name}:{width} init value doesn't match the width")
-        if isinstance(init_value, int) and (width < 1 or width > 16):
-            raise ValueError(f"scalar signal {name}:{width} must be 1-16 bits long")
-        return LinSignal(name, width, init_value)
+        pass
